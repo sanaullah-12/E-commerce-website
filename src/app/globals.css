@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-card: #ffffff;
+  --color-card-hover: #f1f5f9;
+  --color-border: #dbe3ef;
+  --color-muted: #eef2ff;
+  --color-primary: #6366f1;
+  --color-primary-shadow: rgba(99, 102, 241, 0.55);
+  --color-accent: #22c55e;
+}
+
+.dark {
+  --color-background: #0f172a;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-card: #1e293b;
+  --color-card-hover: #273449;
+  --color-border: #334155;
+  --color-muted: #1a2638;
+  --color-primary: #6366f1;
+  --color-primary-shadow: rgba(129, 140, 248, 0.55);
+  --color-accent: #22c55e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-manrope);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.app-bg {
+  background-image:
+    radial-gradient(circle at 0% 10%, rgba(99, 102, 241, 0.12), transparent 35%),
+    radial-gradient(circle at 100% 90%, rgba(34, 197, 94, 0.08), transparent 35%);
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+* {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.shadow-soft {
+  box-shadow: 0 18px 36px -28px rgba(15, 23, 42, 0.45);
+}
+
+.shadow-soft-xl {
+  box-shadow: 0 26px 60px -34px rgba(15, 23, 42, 0.52);
+}
+
+.shadow-inner-soft {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
